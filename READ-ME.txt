@@ -1,11 +1,59 @@
-  =>  Template Name    : Hotelier - Hotel HTML Template
+================================================================================
+Hotel Sai Swastik - Official Website
+================================================================================
 
-  =>  Template Link    : https://htmlcodex.com/hotel-html-template
+Project Overview
+----------------
+This is the official static website for Hotel Sai Swastik, located at
+Grand Road, Puri, Odisha 752002. The website showcases the hotel's rooms,
+hospitality services (Temple Darshan assistance, Scooter Rentals, Sightseeing
+Tours, Dining), photo gallery, guest reviews, contact details, FAQs, hotel
+policies, and direct online booking integration.
 
-  =>  Template License : https://htmlcodex.com/license (or read the LICENSE.txt file)
+Project Started
+---------------
+November 2026
 
-  =>  Template Author  : HTML Codex
+Languages & Technologies Used
+-----------------------------
+- Markup & Layout : HTML5
+- Styling         : CSS3, Bootstrap 5 (css/bootstrap.min.css, css/style.css)
+- Scripting       : JavaScript (ES5/ES6), jQuery
+- Frontend Libs   : Animate.css, WOW.js, Owl Carousel 2, Waypoints, Counter-Up,
+                    Tempus Dominus Bootstrap 4 (with Moment.js & Moment Timezone)
+- Icons & Fonts   : Font Awesome 5, Bootstrap Icons, Google Fonts
+                    (Heebo, Montserrat, Inter)
 
-  =>  Author Website   : https://htmlcodex.com
+Project Structure
+-----------------
+Root HTML Pages:
+- index.html                      Main landing page (Hero, About, Rooms, Services, Reviews, Social)
+- about.html                      About Hotel Sai Swastik & photo gallery
+- room.html                       Rooms overview page
+- standard-room.html              Standard Room details
+- deluxe-room.html                Deluxe Room details
+- deluxe-twin-room.html           Deluxe With Twin Bed details
+- service.html                    Hotel & travel services
+- contact.html                    Contact details, map, and inquiry page
+- navbar.html / footer.html       Shared iframe navigation & footer fragments
+- 404.html                        Custom 404 error page
 
-  =>  About HTML Codex : HTML Codex is one of the top creators and publishers of Free HTML templates, HTML landing pages, HTML email templates and HTML snippets in the world. Read more at ( https://htmlcodex.com/about-us )
+Policy & Information Pages:
+- faq.html
+- terms-and-conditions.html
+- refund-policy.html
+- cancellation-policy.html
+- cookie-policy.html
+- payment-policy.html
+- check-in-check-out-policy.html
+
+Asset Folders:
+- css/   Stylesheets (bootstrap.min.css, style.css)
+- js/    Custom scripts (main.js, navbar-loader.js, footer-loader.js)
+- img/   Website images, WebP assets, favicon, and Logo/
+- lib/   Minified third-party CSS/JS vendor libraries
+
+Notes
+-----
+- Direct Booking URL: https://saiswastikpalace.pripgo.com/
+- Base template originally adapted from HTML Codex (Hotelier). See LICENSE.txt.

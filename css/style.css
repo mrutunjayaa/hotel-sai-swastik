@@ -1,9 +1,33 @@
 /********** Template CSS **********/
-html,
+html {
+    scroll-behavior: auto !important;
+    overflow-anchor: none;
+}
+
 body {
-    overflow-x: hidden !important;
+    overflow-x: clip;
     max-width: 100%;
     position: relative;
+    overflow-anchor: none;
+}
+
+/* Reserve shared navbar & footer height before JS mounts to prevent layout jumps */
+[data-shared-navbar] {
+    display: block;
+    min-height: 121px;
+    background: #000000;
+}
+
+@media (max-width: 991.98px) {
+    [data-shared-navbar] {
+        min-height: 75px;
+    }
+}
+
+[data-shared-footer] {
+    display: block;
+    min-height: 500px;
+    background: #0f172b;
 }
 
 /* Remove side spacing for full-width layout */
@@ -129,18 +153,74 @@ nav.navbar.bg-dark,
 }
 
 
-/*** Spinner ***/
-#spinner {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .5s ease-out, visibility 0s linear .5s;
-    z-index: 99999;
+/*** Preloader ***/
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s ease;
 }
 
-#spinner.show {
-    transition: opacity .5s ease-out, visibility 0s linear 0s;
-    visibility: visible;
-    opacity: 1;
+.loader-content {
+    width: min(80vw, 360px);
+    text-align: center;
+    animation: appear 1.5s ease;
+}
+
+.loader-content img {
+    width: 100%;
+    display: block;
+    animation: goldGlow 2.5s infinite alternate;
+}
+
+.gold-loader {
+    height: 3px;
+    width: 100%;
+    background: #29200e;
+    margin-top: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.gold-loader::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 40%;
+    background: #e9bd62;
+    animation: loading 1.5s infinite ease-in-out;
+}
+
+.loader-content p {
+    color: #d9b45e;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 18px;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes goldGlow {
+    from { filter: drop-shadow(0 0 2px #a87925); }
+    to { filter: drop-shadow(0 0 16px #e8b94d); }
+}
+
+@keyframes loading {
+    from { left: -40%; }
+    to { left: 100%; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1); }
 }
 
 
@@ -782,7 +862,7 @@ nav.navbar.bg-dark,
 .video-story-title.video-story-title-single {
     font-size: clamp(24px, 2.7vw, 36px);
     letter-spacing: -0.045em;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .video-story-title span {
@@ -847,63 +927,6 @@ nav.navbar.bg-dark,
 .video-story-actions .btn-light:hover {
     background: #ffffff;
     color: #171b22;
-}
-
-@media (max-width: 991.98px) {
-    .video-story-panel {
-        padding: 36px 32px;
-    }
-
-    .video-story-title {
-        font-size: clamp(32px, 4.2vw, 42px);
-    }
-
-    .video-story-title.video-story-title-single {
-        font-size: clamp(20px, 3vw, 28px);
-    }
-
-    .video-story-highlights {
-        gap: 8px;
-    }
-
-    .video-story-highlights span {
-        padding: 7px 9px;
-        font-size: 10px;
-    }
-}
-
-@media (max-width: 767.98px) {
-    .video-story-panel {
-        min-height: 0;
-        padding: 38px 26px;
-    }
-
-    .video-story-title {
-        font-size: clamp(34px, 8vw, 46px);
-    }
-
-    .video-story-title.video-story-title-single {
-        font-size: clamp(20px, 5vw, 24px);
-    }
-}
-
-@media (max-width: 430px) {
-    .video-story-panel {
-        padding: 34px 22px;
-    }
-
-    .video-story-description {
-        font-size: 14px;
-    }
-
-    .video-story-title.video-story-title-single {
-        font-size: clamp(20px, 5.6vw, 22px);
-    }
-
-    .video-story-actions .btn {
-        flex: 1 1 140px;
-        padding: 11px 12px;
-    }
 }
 
 .annual-offer-wrapper {
@@ -1250,7 +1273,7 @@ nav.navbar.bg-dark,
 
 /*** Testimonial ***/
 .testimonial {
-    background: linear-gradient(rgba(15, 23, 43, .7), rgba(15, 23, 43, .7)), url(../img/carousel-2.jpg);
+    background: linear-gradient(rgba(15, 23, 43, .7), rgba(15, 23, 43, .7)), url(../img/4.webp);
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1344,7 +1367,7 @@ nav.navbar.bg-dark,
 }
 
 .google-reviews-section {
-    background: linear-gradient(rgba(15, 23, 43, 0.92), rgba(15, 23, 43, 0.92)), url(../img/Hotel%20Sai%20Swastik%20at%20Night.png);
+    background: linear-gradient(rgba(15, 23, 43, 0.92), rgba(15, 23, 43, 0.92)), url(../img/8.webp);
     background-position: center;
     background-size: cover;
 }
@@ -1810,7 +1833,7 @@ nav.navbar.bg-dark,
 .about-booking-banner {
     background:
         linear-gradient(90deg, rgba(8, 18, 38, 0.96), rgba(8, 18, 38, 0.78)),
-        url(../img/Hotel%20Sai%20Swastik%20at%20Night.png) center 58% / cover no-repeat;
+        url(../img/8.webp) center 58% / cover no-repeat;
 }
 
 .about-booking-banner-inner {
@@ -1904,7 +1927,7 @@ nav.navbar.bg-dark,
     place-items: center;
     background-image:
         linear-gradient(rgba(12, 19, 34, 0.72), rgba(12, 19, 34, 0.72)),
-        url("../img/Hotel%20Sai%20Swastik%20at%20Night.png");
+        url("../img/8.webp");
     background-position: center;
     background-size: cover;
     color: #ffffff;
@@ -2345,7 +2368,8 @@ html.distance-motion-ready .nearby-distance-section.is-visible .nearby-distance-
     overflow: hidden;
     height: 140px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-    transition: all 0.35s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    contain: layout paint;
     cursor: pointer;
 }
 
@@ -2368,7 +2392,7 @@ html.distance-motion-ready .nearby-distance-section.is-visible .nearby-distance-
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: all 0.3s ease;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
     pointer-events: none;
     z-index: 2;
 }
