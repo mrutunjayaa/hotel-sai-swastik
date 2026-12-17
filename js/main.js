@@ -95,58 +95,6 @@
     });
 
 
-    // Newsletter two-step submission
-    var newsletterPhone = document.getElementById("newsletterPhone");
-    var newsletterOpenModal = document.getElementById("newsletterOpenModal");
-    var newsletterDetailsModal = document.getElementById("newsletterDetailsModal");
-    var newsletterDetailsForm = document.getElementById("newsletterDetailsForm");
-    var newsletterModalPhone = document.getElementById("newsletterModalPhone");
-    var newsletterStatus = document.getElementById("newsletterStatus");
-    var newsletterModalStatus = document.getElementById("newsletterModalStatus");
-
-    if (newsletterPhone && newsletterOpenModal && newsletterDetailsModal) {
-        var detailsModal = new bootstrap.Modal(newsletterDetailsModal);
-
-        newsletterOpenModal.addEventListener("click", function () {
-            var phone = newsletterPhone.value.replace(/\D/g, "");
-            newsletterStatus.textContent = "";
-
-            if (phone.length < 10 || phone.length > 15) {
-                newsletterStatus.className = "mt-3 text-danger fw-bold";
-                newsletterStatus.textContent = "Please enter a valid phone number.";
-                newsletterPhone.focus();
-                return;
-            }
-
-            newsletterModalPhone.value = newsletterPhone.value.trim();
-            newsletterModalStatus.textContent = "";
-            detailsModal.show();
-        });
-
-        newsletterPhone.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                newsletterOpenModal.click();
-            }
-        });
-
-        newsletterDetailsForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-
-            if (!newsletterDetailsForm.checkValidity()) {
-                newsletterDetailsForm.classList.add("was-validated");
-                newsletterModalStatus.textContent = "Please complete all required fields correctly.";
-                return;
-            }
-
-            detailsModal.hide();
-            newsletterStatus.className = "mt-3 text-success fw-bold";
-            newsletterStatus.textContent = "Thank you! Your details have been submitted successfully.";
-            newsletterDetailsForm.reset();
-            newsletterPhone.value = "";
-        });
-    }
-
     // Instagram Live Feed Auto-Updater (keeps custom 4-cards design)
     var BEHOLD_FEED_ID = ""; // Paste your free Behold Feed ID here to auto-fetch live Instagram posts
     if (BEHOLD_FEED_ID && BEHOLD_FEED_ID.trim() !== "") {
